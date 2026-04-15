@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CodeGreen BOCW — Construction Worker Safety & Emergency Response</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- LEFT RAIL -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark">C+</div>
+    </div>
+    <nav class="rail-nav">
+      <button class="rail-btn active" data-view="dashboard" title="Control Centre">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </button>
+      <button class="rail-btn" data-view="camera" title="Camera Safety Monitor">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <button class="rail-btn" data-view="worker" title="Worker Portal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </button>
+      <button class="rail-btn" data-view="citizen" title="Worker SOS App">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+      </button>
+      <button class="rail-btn" data-view="hotspots" title="Site Risk Zones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7 8-13a8 8 0 1 0-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+      </button>
+      <button class="rail-btn" data-view="fleet" title="Response Fleet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="7" width="15" height="10" rx="1"/><path d="M16 10h4l3 3v4h-7"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>
+      </button>
+    </nav>
+    <button class="rail-btn settings" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </aside>
+
+  <!-- DASHBOARD VIEW -->
+  <main class="view active" id="view-dashboard">
+    <section class="col col-map">
+      <div class="col-head">
+        <div class="logo-wrap">CodeGreen<span>+</span> <span class="bocw-badge">BOCW</span></div>
+        <h1 class="title">Construction<br/>Emergency<br/>Control</h1>
+        <div class="stats-row">
+          <div class="stat"><div class="stat-num">6</div><div class="stat-lbl">Active<br/>Incidents</div></div>
+          <div class="stat"><div class="stat-num">12</div><div class="stat-lbl">Free<br/>Responders</div></div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <div class="map-bg"></div>
+        <div class="map-zoom"><button>+</button><button>-</button></div>
+        <svg class="map-routes" viewBox="0 0 400 500" preserveAspectRatio="none">
+          <path d="M80,80 Q160,180 200,280" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+          <path d="M340,60 Q260,200 200,280" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+          <path d="M60,420 Q140,360 200,280" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+          <path d="M340,460 Q280,360 200,280" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+        </svg>
+        <div class="map-pin" style="top:55%;left:48%"><div class="pin">H</div></div>
+        <div class="map-tag" style="top:14%;left:62%">Site A · 54m</div>
+        <div class="map-tag" style="top:38%;left:14%">Site B · 25m</div>
+        <div class="map-tag" style="top:65%;left:62%">Site C · 12m</div>
+        <div class="map-tag" style="top:78%;left:24%">Site D · 5m</div>
+        <div class="heli-card">
+          <div class="heli-icon">🚑</div>
+          <div><div class="heli-time">15 min</div><div class="heli-sub">Nearest Unit</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="col col-patient">
+      <div class="patient-header">
+        <div class="organ-thumb">🦺</div>
+        <div>
+          <div class="patient-name">Rajan<br/>Kumar</div>
+          <div class="patient-age">BOCW ID: BW-04821</div>
+        </div>
+      </div>
+      <div class="bocw-worker-info">
+        <div class="wi-row"><span class="wi-label">Site</span><span class="wi-val">OMR Tower Project – Block C</span></div>
+        <div class="wi-row"><span class="wi-label">Contractor</span><span class="wi-val">Sri Ram Constructions Pvt Ltd</span></div>
+        <div class="wi-row"><span class="wi-label">Trade</span><span class="wi-val">Mason / Scaffold Worker</span></div>
+        <div class="wi-row"><span class="wi-label">Insured</span><span class="wi-val ins-yes">✓ BOCW Board Enrolled</span></div>
+      </div>
+      <div class="vitals-row">
+        <div class="vital-card">
+          <div class="vital-label">Injury</div>
+          <div class="vital-num"><span style="font-size:1.4rem">🦴</span></div>
+          <div class="vital-sub">Fall from<br/><span class="dim">3rd Floor</span></div>
+        </div>
+        <div class="vital-card">
+          <div class="vital-label">PPE <span class="badge-num">⚠️</span></div>
+          <div class="pill-icon">🪖</div>
+          <div class="vital-sub">Helmet<br/><span class="dim">Not worn</span></div>
+        </div>
+        <div class="vital-card vital-card-amber">
+          <div class="vital-label">Cess Paid</div>
+          <div class="vital-sub dim">₹ 1,240</div>
+        </div>
+      </div>
+      <h3 class="section-title">Dispatch Response Unit</h3>
+      <div class="amb-row">
+        <div class="amb-card amb-active">
+          <div class="amb-img">🚑</div>
+          <div class="amb-foot"><span>Site ALS</span><span class="dim">2 Free</span></div>
+        </div>
+        <div class="amb-card">
+          <div class="amb-img">🚒</div>
+          <div class="amb-foot"><span>Fire Unit</span></div>
+        </div>
+        <div class="amb-card">
+          <div class="amb-img">🏗️</div>
+          <div class="amb-foot"><span>Rescue</span></div>
+        </div>
+      </div>
+      <button class="confirm-bar" id="confirmBar">
+        <div class="confirm-circle">✓</div>
+        <span class="confirm-text">»  Swipe to Confirm Dispatch</span>
+        <div class="confirm-circle ghost">✓</div>
+      </button>
+    </section>
+
+    <section class="col col-incidents">
+      <div class="incident-card incident-active">
+        <div class="incident-icon">🪜</div>
+        <div class="incident-meta"><div class="incident-time">15 min</div></div>
+        <div class="incident-title">Fall from<br/>Scaffolding</div>
+        <span class="dot-red"></span>
+      </div>
+      <h3 class="section-title">Electrical Zone</h3>
+      <div class="incident-card">
+        <div class="incident-icon">⚡</div>
+        <div class="incident-meta"><div class="incident-time">5 min</div></div>
+        <div class="incident-title">Electro-<br/>cution</div>
+        <span class="dot-red"></span>
+      </div>
+      <div class="incident-card">
+        <div class="incident-icon">🔥</div>
+        <div class="incident-meta"><div class="incident-time">22 min</div></div>
+        <div class="incident-title">Gas Pipe<br/>Fire</div>
+      </div>
+      <h3 class="section-title">Structural Zone</h3>
+      <div class="incident-card">
+        <div class="incident-icon">🧱</div>
+        <div class="incident-meta"><div class="incident-time">12 min</div></div>
+        <div class="incident-title">Wall<br/>Collapse</div>
+        <span class="dot-red"></span>
+      </div>
+      <div class="incident-card">
+        <div class="incident-icon">⚙️</div>
+        <div class="incident-meta"><div class="incident-time">25 min</div></div>
+        <div class="incident-title">Machinery<br/>Trap</div>
+      </div>
+      <div class="incident-card">
+        <div class="incident-icon">☣️</div>
+        <div class="incident-meta"><div class="incident-time">8 min</div></div>
+        <div class="incident-title">Chemical<br/>Exposure</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WORKER PORTAL VIEW (NEW BOCW) -->
+  <main class="view" id="view-worker">
+    <section class="col col-worker-portal">
+      <div class="feed-head">
+        <h1 class="title">BOCW Worker Portal</h1>
+        <div class="dim">Building &amp; Other Construction Workers Act, 1996</div>
+      </div>
+      <div class="wp-tabs">
+        <button class="wp-tab active" data-tab="register">📋 Register</button>
+        <button class="wp-tab" data-tab="id">🪪 Worker ID</button>
+        <button class="wp-tab" data-tab="schemes">💰 Schemes</button>
+        <button class="wp-tab" data-tab="claims">📄 Claims</button>
+      </div>
+
+      <!-- Registration Tab -->
+      <div class="wp-panel active" id="tab-register">
+        <div class="wp-form-card">
+          <h3 class="wp-form-title">New Worker Registration</h3>
+          <div class="wp-form-grid">
+            <div class="wp-field"><label>Full Name</label><input type="text" id="wName" placeholder="e.g. Rajan Kumar" value="Rajan Kumar"/></div>
+            <div class="wp-field"><label>Aadhaar Number</label><input type="text" id="wAadhaar" placeholder="XXXX-XXXX-XXXX" value="4821-3340-9012"/></div>
+            <div class="wp-field"><label>Trade / Occupation</label>
+              <select id="wTrade"><option>Mason</option><option>Scaffold Worker</option><option selected>Carpenter</option><option>Electrician</option><option>Plumber</option><option>Welder</option><option>Painter</option><option>Unskilled Labour</option></select>
+            </div>
+            <div class="wp-field"><label>Construction Site Name</label><input type="text" id="wSite" placeholder="Site/Project Name" value="OMR Tower Project"/></div>
+            <div class="wp-field"><label>Contractor / Employer</label><input type="text" id="wContractor" placeholder="Contractor Name" value="Sri Ram Constructions"/></div>
+            <div class="wp-field"><label>State BOCW Board</label>
+              <select id="wBoard"><option selected>Tamil Nadu BOCW Board</option><option>Karnataka BOCW Board</option><option>Maharashtra BOCW Board</option><option>Delhi BOCW Board</option><option>Telangana BOCW Board</option></select>
+            </div>
+            <div class="wp-field"><label>Date of Birth</label><input type="date" id="wDob" value="1990-06-15"/></div>
+            <div class="wp-field"><label>Emergency Contact</label><input type="text" id="wContact" placeholder="Phone Number" value="+91-98765-43210"/></div>
+          </div>
+          <div class="wp-ppe-check">
+            <div class="ppe-title">PPE Compliance Declaration</div>
+            <div class="ppe-items">
+              <label class="ppe-item"><input type="checkbox" checked/> Safety Helmet</label>
+              <label class="ppe-item"><input type="checkbox" checked/> Safety Harness</label>
+              <label class="ppe-item"><input type="checkbox"/> Safety Boots</label>
+              <label class="ppe-item"><input type="checkbox" checked/> Reflective Vest</label>
+              <label class="ppe-item"><input type="checkbox"/> Safety Goggles</label>
+              <label class="ppe-item"><input type="checkbox"/> Gloves</label>
+            </div>
+          </div>
+          <button class="big-red" id="registerWorkerBtn" style="margin-top:1rem">Register with BOCW Board</button>
+          <div class="reg-success hidden" id="regSuccess">✅ Successfully registered! BOCW ID: <strong id="newBocwId"></strong></div>
+        </div>
+      </div>
+
+      <!-- Worker ID Tab -->
+      <div class="wp-panel" id="tab-id">
+        <div class="worker-id-card">
+          <div class="id-header">
+            <div class="id-logo">🏗️ BOCW</div>
+            <div class="id-board-name">Tamil Nadu Building &amp; Other<br/>Construction Workers Board</div>
+          </div>
+          <div class="id-photo-row">
+            <div class="id-photo">👷</div>
+            <div class="id-details">
+              <div class="id-name">Rajan Kumar</div>
+              <div class="id-bocw">BOCW ID: BW-04821</div>
+              <div class="id-trade">Trade: Scaffold Worker</div>
+              <div class="id-valid">Valid: 2024 – 2026</div>
+              <div class="id-site">Site: OMR Tower Project</div>
+            </div>
+          </div>
+          <div class="id-entitlements">
+            <div class="id-ent-title">Entitlements</div>
+            <div class="id-ent-grid">
+              <span class="ent-chip ent-active">🏥 Medical</span>
+              <span class="ent-chip ent-active">☠️ Death Benefit</span>
+              <span class="ent-chip ent-active">🤕 Accident</span>
+              <span class="ent-chip ent-active">👶 Maternity</span>
+              <span class="ent-chip">🏠 Housing</span>
+              <span class="ent-chip ent-active">📚 Education</span>
+              <span class="ent-chip">👴 Pension</span>
+              <span class="ent-chip ent-active">🪦 Funeral</span>
+            </div>
+          </div>
+          <div class="id-qr"><div class="qr-box">⠿⠿⠿<br/>⠿ QR ⠿<br/>⠿⠿⠿</div><div class="qr-hint">Scan for BOCW Portal</div></div>
+        </div>
+      </div>
+
+      <!-- Schemes Tab -->
+      <div class="wp-panel" id="tab-schemes">
+        <div class="schemes-grid">
+          <div class="scheme-card"><div class="sch-icon">🏥</div><div class="sch-body"><div class="sch-name">Medical Assistance</div><div class="sch-amt">Up to ₹1,00,000</div><div class="sch-desc">Hospitalisation &amp; treatment costs for registered BOCW workers &amp; dependants</div><button class="sch-btn">Apply Now</button></div></div>
+          <div class="scheme-card"><div class="sch-icon">☠️</div><div class="sch-body"><div class="sch-name">Death / Accident Benefit</div><div class="sch-amt">₹2,00,000 – ₹5,00,000</div><div class="sch-desc">Compensation to nominee in case of accidental death or permanent disability on site</div><button class="sch-btn">Apply Now</button></div></div>
+          <div class="scheme-card scheme-highlight"><div class="sch-icon">🤕</div><div class="sch-body"><div class="sch-name">Injury Compensation (Active)</div><div class="sch-amt">₹50,000</div><div class="sch-desc">Claim initiated for Rajan Kumar – Fall from scaffolding, 3rd floor. Pending medical report.</div><button class="sch-btn sch-btn-yellow">Track Claim &rarr;</button></div></div>
+          <div class="scheme-card"><div class="sch-icon">👶</div><div class="sch-body"><div class="sch-name">Maternity Benefit</div><div class="sch-amt">₹15,000</div><div class="sch-desc">For female registered workers, payable for up to two deliveries</div><button class="sch-btn">Apply Now</button></div></div>
+          <div class="scheme-card"><div class="sch-icon">📚</div><div class="sch-body"><div class="sch-name">Education Assistance</div><div class="sch-amt">₹3,000 – ₹30,000/yr</div><div class="sch-desc">For children of BOCW workers from Class 1 through professional courses</div><button class="sch-btn">Apply Now</button></div></div>
+          <div class="scheme-card"><div class="sch-icon">🏠</div><div class="sch-body"><div class="sch-name">Housing Loan Subsidy</div><div class="sch-amt">Up to ₹1,50,000</div><div class="sch-desc">Interest subsidy on home loan under PM Awas Yojana for BOCW registered workers</div><button class="sch-btn">Apply Now</button></div></div>
+          <div class="scheme-card"><div class="sch-icon">👴</div><div class="sch-body"><div class="sch-name">Pension Scheme</div><div class="sch-amt">₹1,000/month</div><div class="sch-desc">Monthly pension after age 60 for workers who contributed for at least 5 years</div><button class="sch-btn">Apply Now</button></div></div>
+          <div class="scheme-card"><div class="sch-icon">🪦</div><div class="sch-body"><div class="sch-name">Funeral Assistance</div><div class="sch-amt">₹10,000</div><div class="sch-desc">One-time payment to the next of kin for last rites expenses</div><button class="sch-btn">Apply Now</button></div></div>
+        </div>
+      </div>
+
+      <!-- Claims Tab -->
+      <div class="wp-panel" id="tab-claims">
+        <div class="claims-list">
+          <div class="claim-card claim-active"><div class="claim-icon">🤕</div><div class="claim-body"><div class="claim-title">Injury Claim – Fall from Height</div><div class="claim-meta">Worker: Rajan Kumar · BW-04821 · Filed: 12 Apr 2026</div><div class="claim-status cs-pending">⏳ Pending Medical Report</div><div class="claim-amt">Claimed: ₹50,000</div></div></div>
+          <div class="claim-card"><div class="claim-icon">🏥</div><div class="claim-body"><div class="claim-title">Medical Assistance – Fracture Treatment</div><div class="claim-meta">Worker: Muthu S. · BW-03112 · Filed: 8 Apr 2026</div><div class="claim-status cs-approved">✅ Approved – ₹42,000</div><div class="claim-amt">Hospital: Apollo, Chennai</div></div></div>
+          <div class="claim-card"><div class="claim-icon">☠️</div><div class="claim-body"><div class="claim-title">Death Benefit – Accidental Death</div><div class="claim-meta">Worker: Sekar P. · BW-02876 · Filed: 1 Apr 2026</div><div class="claim-status cs-disbursed">💰 Disbursed – ₹3,00,000</div><div class="claim-amt">Nominee: Kamala P. (Spouse)</div></div></div>
+          <div class="claim-card"><div class="claim-icon">⚡</div><div class="claim-body"><div class="claim-title">Injury Claim – Electrocution (Minor)</div><div class="claim-meta">Worker: Vikram A. · BW-04100 · Filed: 10 Apr 2026</div><div class="claim-status cs-review">🔎 Under Review</div><div class="claim-amt">Claimed: ₹25,000</div></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CITIZEN / WORKER SOS VIEW -->
+  <main class="view" id="view-citizen">
+    <section class="col col-citizen">
+      <div class="phone">
+        <div class="phone-screen" id="phoneScreen">
+          <div class="cit-screen active" data-screen="home">
+            <div class="cit-top">
+              <div class="cit-logo">CodeGreen<span>+</span> BOCW</div>
+              <div class="cit-greet">Hi, Rajan 👷</div>
+              <div class="cit-sub">Site Safety &amp; Emergency<br/>Response for Construction Workers</div>
+            </div>
+            <div class="sos-wrap">
+              <button class="sos-btn" id="sosBtn">
+                <span class="sos-ring"></span>
+                <span class="sos-ring r2"></span>
+                <span class="sos-text">SOS</span>
+              </button>
+              <div class="sos-hint">Tap to report site emergency</div>
+            </div>
+            <div class="quick-row">
+              <div class="quick"><div class="qi">🚑</div><div>Medical</div></div>
+              <div class="quick"><div class="qi">🔥</div><div>Fire</div></div>
+              <div class="quick"><div class="qi">🪜</div><div>Fall</div></div>
+            </div>
+            <div class="cit-bottom-nav">
+              <div class="nav-item active">🏠<span>Home</span></div>
+              <div class="nav-item">📍<span>Track</span></div>
+              <div class="nav-item">💰<span>Schemes</span></div>
+            </div>
+          </div>
+
+          <div class="cit-screen" data-screen="report">
+            <div class="cit-back">&#8249; Report Site Incident</div>
+            <label class="lbl">Describe the incident</label>
+            <textarea id="emInput" placeholder="e.g. Worker fell from 3rd floor / scaffold tuta / electrocution at wiring panel">Worker fell from 3rd floor scaffolding, leg fracture, unconscious. Helmet was not worn.</textarea>
+            <label class="lbl">Incident Type</label>
+            <select id="emType">
+              <option>Fall from Height</option><option>Electrocution</option><option>Structural Collapse</option>
+              <option>Machinery Accident</option><option>Fire / Explosion</option><option>Chemical Exposure</option>
+              <option>Heat Stroke</option><option>Crush Injury</option><option>Other</option>
+            </select>
+            <label class="lbl">Construction Site</label>
+            <select id="siteSelect">
+              <option>OMR Tower Project – Block C</option>
+              <option>Anna Nagar Metro Site – Phase 2</option>
+              <option>Velachery Flyover Construction</option>
+              <option>Guindy Industrial Estate – Unit 4</option>
+            </select>
+            <div class="loc-row">
+              <div>📍 Chennai · 13.0827, 80.2707</div>
+              <div class="cam">📷</div>
+            </div>
+            <button class="big-red" id="sendBtn">Send Emergency</button>
+          </div>
+
+          <div class="cit-screen" data-screen="triage">
+            <div class="cit-back">&#8249; AI Triage</div>
+            <div class="ai-proc" id="aiProc">
+              <div class="brain-pulse">🧠</div>
+              <div class="proc-text">AI Triage Engine Processing...</div>
+              <div class="proc-time" id="procTime">0 ms</div>
+            </div>
+            <div class="triage-result hidden" id="triageRes">
+              <div class="severity-row">
+                <span class="sev sev-p1">P1 CRITICAL</span>
+                <span class="conf">94% confidence</span>
+                <span class="lang">EN</span>
+              </div>
+              <div class="brief-card">
+                <div class="brief-title">Dispatch Brief</div>
+                <div class="brief-line" id="briefLine"></div>
+              </div>
+              <div class="amb-track">
+                <div class="amb-track-row"><span>🚑 AMB-104 · Karthik R.</span><span class="eta">ETA 6:42</span></div>
+                <div class="amb-track-row dim">Apollo Hospital · 2.4 km</div>
+              </div>
+              <div class="bocw-claim-alert" id="bocwClaimAlert" style="display:none">
+                <div class="bca-title">⚖️ BOCW Claim Auto-Initiated</div>
+                <div class="bca-body">Worker: <span id="claimWorker">Rajan Kumar</span> · BW-04821<br/>Scheme: Injury Compensation · ₹50,000<br/>Status: Pending medical report</div>
+              </div>
+              <div class="corridor">
+                <div class="corridor-title">Site Access Corridor Active</div>
+                <div class="signals" id="signals">
+                  <div class="sig">🚦</div><div class="sig">🚦</div><div class="sig">🚦</div><div class="sig">🚦</div><div class="sig">🚦</div>
+                </div>
+                <div class="cor-status" id="corStatus">0 of 5 gates cleared</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="citizen-side">
+        <h2>Worker SOS Flow</h2>
+        <p>Tap the SOS button, describe the construction site incident in any language, and watch AI classify severity, dispatch the nearest unit, and auto-initiate a BOCW welfare claim.</p>
+        <div class="legend">
+          <div><span class="sev sev-p1">P1</span> Critical (Fall, electrocution, collapse, trapped)</div>
+          <div><span class="sev sev-p2">P2</span> Urgent (Fracture, burns, chemical exposure)</div>
+          <div><span class="sev sev-p3">P3</span> Routine (Minor cuts, heat exhaustion)</div>
+        </div>
+        <div class="lang-chips"><span>EN</span><span>HI</span><span>TA</span><span>Hinglish</span><span>Tanglish</span></div>
+        <div class="bocw-side-note">
+          <div class="bsn-title">🏗️ BOCW Integration</div>
+          <ul>
+            <li>Auto-detects registered worker from BOCW ID</li>
+            <li>Initiates welfare claim on P1/P2 incidents</li>
+            <li>Notifies BOCW Labour Officer</li>
+            <li>Contractor compliance flagged if PPE absent</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HOTSPOTS VIEW -->
+  <main class="view" id="view-hotspots">
+    <section class="col col-hotspots">
+      <div class="feed-head">
+        <h1 class="title">Construction Site Risk Map</h1>
+        <div class="dim">BOCW Active Sites — Last updated: 2 min ago</div>
+      </div>
+      <div id="hotspotMap" class="hotspot-map"></div>
+    </section>
+  </main>
+
+  <!-- FLEET VIEW -->
+  <main class="view" id="view-fleet">
+    <section class="col col-fleet">
+      <div class="feed-head">
+        <h1 class="title">Response Fleet</h1>
+        <div class="dim">Site emergency units · live</div>
+      </div>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </section>
+  </main>
+
+
+  <!-- CAMERA SAFETY MONITOR VIEW -->
+  <main class="view" id="view-camera">
+    <section class="col col-camera-main">
+      <div class="cam-header">
+        <div class="logo-wrap">CodeGreen<span>+</span> <span class="bocw-badge">BOCW</span></div>
+        <h1 class="title" style="font-size:32px">Camera Safety<br/>Monitor</h1>
+        <div class="cam-status-bar">
+          <span class="cam-status-dot"></span>
+          <span id="camStatusText">Camera Off</span>
+        </div>
+      </div>
+      <div class="cam-feed-wrap">
+        <video id="camVideo" autoplay muted playsinline></video>
+        <canvas id="camCanvas"></canvas>
+        <div class="cam-overlay-info" id="camOverlayInfo">Click "Start Monitoring" to begin</div>
+      </div>
+      <div class="cam-controls">
+        <button class="big-red cam-start-btn" id="camStartBtn">&#x1F4F7; Start Monitoring</button>
+        <button class="big-red cam-stop-btn hidden" id="camStopBtn" style="background:#666">&#x23F9; Stop</button>
+      </div>
+    </section>
+    <section class="col col-camera-stats">
+      <h3 class="section-title">&#x1F9E0; AI Detection Engine</h3>
+      <div class="cam-ai-status">
+        <div class="cam-ai-row"><span>Model</span><span id="aiModelStatus">COCO-SSD (Loading...)</span></div>
+        <div class="cam-ai-row"><span>Status</span><span id="aiDetectionStatus">Idle</span></div>
+        <div class="cam-ai-row"><span>FPS</span><span id="aiFps">0</span></div>
+      </div>
+      <h3 class="section-title">&#x1F4CA; Live Compliance</h3>
+      <div class="compliance-stats">
+        <div class="comp-card comp-total"><div class="comp-num" id="compTotal">0</div><div class="comp-lbl">Workers<br/>Detected</div></div>
+        <div class="comp-card comp-safe"><div class="comp-num" id="compSafe">0</div><div class="comp-lbl">Helmet<br/>Compliant</div></div>
+        <div class="comp-card comp-violation"><div class="comp-num" id="compViolation">0</div><div class="comp-lbl">Violations<br/>Found</div></div>
+      </div>
+      <div class="compliance-rate-wrap">
+        <div class="comp-rate-label">Compliance Rate</div>
+        <div class="comp-rate-bar"><div class="comp-rate-fill" id="compRateFill" style="width:0%"></div></div>
+        <div class="comp-rate-num" id="compRateNum">0%</div>
+      </div>
+      <h3 class="section-title">&#x26A0;&#xFE0F; BOCW Rule Engine</h3>
+      <div class="bocw-rules">
+        <div class="rule-item rule-active"><span class="rule-icon">&#x1FA96;</span><span>Helmet mandatory at all times</span><span class="rule-status" id="ruleHelmet">&mdash;</span></div>
+        <div class="rule-item"><span class="rule-icon">&#x1F9BA;</span><span>High-vis vest required</span><span class="rule-status" id="ruleVest">&mdash;</span></div>
+        <div class="rule-item"><span class="rule-icon">&#x1F477;</span><span>Max workers per zone: 15</span><span class="rule-status" id="ruleZone">&mdash;</span></div>
+        <div class="rule-item"><span class="rule-icon">&#x1F6A7;</span><span>PPE check every 2 hours</span><span class="rule-status" id="rulePPE">&mdash;</span></div>
+      </div>
+      <h3 class="section-title">&#x1F6A8; Real-Time Alerts</h3>
+      <div class="cam-alerts-list" id="camAlertsList">
+        <div class="cam-alert-empty">No alerts yet. Start monitoring to detect violations.</div>
+      </div>
+    </section>
+  </main>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="script_camera.js"></script>
+
+</body>
+</html>
